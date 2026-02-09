@@ -1,69 +1,43 @@
 # First Principles — Product Management Plugin
 
-Agent-native product management toolkit for Claude Code. Orchestrates parallel subagents to analyze requirements, scope MVPs, and plan execution using first-principles thinking.
+Agent-native product management toolkit for Claude Code. Takes a raw product idea and delivers a scoped MVP, PRD, and execution plan — all grounded in first-principles thinking.
 
 ## How It Works
 
 ```
-/first-principles:product-workflow "your product idea or requirements"
+"I want to build a webhook integration that syncs Mercury to QuickBooks"
 
-        Orchestrator
+        Orchestrator (product-workflow)
         │
         ├─ Phase 1: Parallel Analysis
-        │  ├── challenge-requirements  (subagent)
-        │  └── assess-constraints      (subagent)
+        │  ├── Challenge Requirements  (subagent)
+        │  └── Assess Constraints      (subagent)
         │
-        ├─ Phase 2: Synthesize
-        │  └── scope-mvp  (orchestrator applies directly)
+        ├─ Phase 2: Synthesize MVP Scope
+        │  └── Merge signals → in/out decisions
         │       ↓
         │  [User confirms MVP scope]
         │
         ├─ Phase 3: Parallel Specification
-        │  ├── write-prd        (subagent)
-        │  └── plan-execution   (subagent)
+        │  ├── Write PRD         (subagent)
+        │  └── Plan Execution    (subagent)
         │
         └─ Output: PRD + Execution Plan
 ```
 
-## Skills
+## Trigger
 
-| Skill | Role | Description |
-|-------|------|-------------|
-| `product-workflow` | Orchestrator | Single entry point — coordinates all workers |
-| `challenge-requirements` | Worker | Questions every requirement: keep, modify, or delete |
-| `assess-constraints` | Worker | Analyzes technical, resource, and timeline constraints |
-| `scope-mvp` | Synthesizer | Merges analysis into MVP scope decisions |
-| `write-prd` | Worker | Generates minimal, structured PRD |
-| `plan-execution` | Worker | Task breakdown with dependency graph and parallel groups |
+The plugin exposes a single skill: `first-principles:product-workflow`.
 
-## Design Principles
+It triggers when you say things like:
+- "I want to build..."
+- "Help me plan..."
+- "Analyze requirements for..."
+- "Scope an MVP for..."
+- "Write a PRD for..."
+- "Break down this project..."
 
-- **Parallel by default** — Independent workers run simultaneously via Task tool
-- **Structured I/O** — Every worker outputs YAML, not prose. Outputs are machine-parseable.
-- **Self-contained workers** — Each worker carries enough context to execute independently in a subagent
-- **Orchestrator pattern** — One coordinator dispatches work, synthesizes results, drives the workflow
-
-## Installation
-
-### From GitHub
-
-```bash
-# Add marketplace
-/plugin marketplace add <owner>/first-principles-skills
-
-# Install plugin
-/plugin install first-principles@first-principles-marketplace
-```
-
-### Local Development
-
-```bash
-claude --plugin-dir /path/to/first-principles-skills
-```
-
-## Usage
-
-### Full workflow (recommended)
+Or invoke it directly:
 
 ```
 /first-principles:product-workflow
@@ -71,17 +45,38 @@ claude --plugin-dir /path/to/first-principles-skills
 Build a webhook integration that syncs Mercury Bank transactions to QuickBooks
 ```
 
-### Individual skills (standalone)
+## What It Does
 
+The skill runs a 4-phase pipeline with parallel subagents:
+
+| Phase | What happens | Method |
+|-------|-------------|--------|
+| **0. Parse** | Extract idea, context, requirements | Orchestrator |
+| **1. Analyze** | Challenge every requirement + assess constraints | 2 parallel subagents |
+| **2. Scope** | Merge signals into MVP scope (3-5 items max) | Orchestrator, then user confirms |
+| **3. Specify** | Write PRD + plan execution tasks | 2 parallel subagents |
+| **4. Deliver** | Consolidated output | Orchestrator |
+
+## Design Principles
+
+- **Parallel by default** — Independent workers run simultaneously via Task tool
+- **Structured I/O** — Every worker outputs YAML, not prose
+- **First-principles thinking** — Ruthlessly question every requirement, bias toward deletion
+- **Single entry point** — One skill triggers the entire pipeline
+
+## Installation
+
+### From GitHub
+
+```bash
+/plugin marketplace add <owner>/first-principles-skills
+/plugin install first-principles@first-principles-marketplace
 ```
-/first-principles:challenge-requirements
 
-Requirements:
-1. Support both API key and OAuth authentication
-2. Real-time transaction sync via webhooks
-3. Historical transaction backfill
-4. Multi-currency support
-5. Comprehensive error dashboard
+### Local Development
+
+```bash
+claude --plugin-dir /path/to/first-principles-skills
 ```
 
 ## License
