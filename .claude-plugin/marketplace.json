@@ -1,0 +1,26 @@
+{
+  "name": "first-principles-marketplace",
+  "owner": {
+    "name": "petrus"
+  },
+  "metadata": {
+    "description": "Agent-native product management toolkit using first-principles thinking"
+  },
+  "plugins": [
+    {
+      "name": "first-principles",
+      "source": "./",
+      "description": "Agent-native product management toolkit. Orchestrates parallel analysis, MVP scoping, and execution planning using first-principles thinking.",
+      "version": "1.0.0",
+      "keywords": [
+        "first-principles",
+        "product-management",
+        "requirements",
+        "mvp",
+        "agent-native"
+      ],
+      "category": "productivity",
+      "license": "MIT"
+    }
+  ]
+}

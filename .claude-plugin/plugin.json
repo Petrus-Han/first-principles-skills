@@ -1,0 +1,17 @@
+{
+  "name": "first-principles",
+  "description": "Agent-native product management toolkit. Orchestrates parallel analysis, MVP scoping, and execution planning using first-principles thinking.",
+  "version": "1.0.0",
+  "author": {
+    "name": "petrus"
+  },
+  "license": "MIT",
+  "keywords": [
+    "first-principles",
+    "product-management",
+    "requirements",
+    "mvp",
+    "orchestrator",
+    "agent-native"
+  ]
+}
